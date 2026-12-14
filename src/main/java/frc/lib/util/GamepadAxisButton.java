@@ -2,7 +2,7 @@ package frc.lib.util;
 
 import java.util.function.BooleanSupplier;
 
-import edu.wpi.first.wpilibj2.command.button.Trigger;
+import org.wpilib.command2.button.Trigger;
 
 public class GamepadAxisButton extends Trigger {
 	

@@ -4,7 +4,7 @@
 
 package frc.robot.commands.Drivetrain;
 
-import edu.wpi.first.wpilibj2.command.CommandBase;
+import org.wpilib.command2.CommandBase;
 import frc.robot.RobotContainer;
 
 public class RotateToAngle extends CommandBase {

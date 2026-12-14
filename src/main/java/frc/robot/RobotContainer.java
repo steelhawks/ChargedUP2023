@@ -3,30 +3,34 @@ package frc.robot;
 import java.io.IOException;
 import java.nio.file.Path;
 
-import edu.wpi.first.cameraserver.CameraServer;
-import edu.wpi.first.math.controller.PIDController;
-import edu.wpi.first.math.controller.ProfiledPIDController;
-import edu.wpi.first.math.trajectory.Trajectory;
-import edu.wpi.first.math.trajectory.TrajectoryUtil;
+import org.wpilib.vision.stream.CameraServer;
+import org.wpilib.math.controller.PIDController;
+import org.wpilib.math.controller.ProfiledPIDController;
+import org.wpilib.math.trajectory.Trajectory;
+import org.wpilib.math.trajectory.TrajectoryUtil;
 
-import edu.wpi.first.wpilibj.Compressor;
-import edu.wpi.first.wpilibj.DigitalInput;
-import edu.wpi.first.wpilibj.DriverStation;
-import edu.wpi.first.wpilibj.Filesystem;
-import edu.wpi.first.wpilibj.Joystick;
-import edu.wpi.first.wpilibj.PneumaticsModuleType;
-import edu.wpi.first.wpilibj.livewindow.LiveWindow;
-import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
+import org.wpilib.hardware.pneumatic.Compressor;
+import org.wpilib.hardware.discrete.DigitalInput;
+import org.wpilib.driverstation.MatchState;
+import org.wpilib.driverstation.RobotState;
+import org.wpilib.driverstation.Alliance;
+import org.wpilib.driverstation.MatchType;
+import org.wpilib.driverstation.DriverStationErrors;
+import org.wpilib.system.Filesystem;
+import org.wpilib.driverstation.Joystick;
+import org.wpilib.hardware.pneumatic.PneumaticsModuleType;
+import org.wpilib.livewindow.LiveWindow;
+import org.wpilib.smartdashboard.SendableChooser;
 
-import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.InstantCommand;
-import edu.wpi.first.wpilibj2.command.ParallelCommandGroup;
-import edu.wpi.first.wpilibj2.command.ParallelRaceGroup;
-import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
-import edu.wpi.first.wpilibj2.command.SwerveControllerCommand;
-import edu.wpi.first.wpilibj2.command.WaitCommand;
-import edu.wpi.first.wpilibj2.command.button.JoystickButton;
-import edu.wpi.first.wpilibj2.command.button.Trigger;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.InstantCommand;
+import org.wpilib.command2.ParallelCommandGroup;
+import org.wpilib.command2.ParallelRaceGroup;
+import org.wpilib.command2.SequentialCommandGroup;
+import org.wpilib.command2.SwerveControllerCommand;
+import org.wpilib.command2.WaitCommand;
+import org.wpilib.command2.button.JoystickButton;
+import org.wpilib.command2.button.Trigger;
 import frc.lib.util.AlignType;
 import frc.lib.util.ElevatorLevels;
 import frc.lib.util.GamepadAxisButton;
@@ -94,7 +98,7 @@ public class RobotContainer {
     public static final LED s_Led = new LED(Constants.Led.port, Constants.Led.length);
     public static final Claw s_Claw = new Claw();
     public static final Vision s_Vision = new Vision();
-    public static final Compressor compressor = new Compressor(PneumaticsModuleType.REVPH);
+    public static final Compressor compressor = new Compressor(PneumaticsModuleType.REV_PH);
 
     // Claw Beam
     Trigger clawBeam = new Trigger(s_Claw.getBeam()::get);
@@ -259,7 +263,7 @@ public class RobotContainer {
           Path trajectoryPath = Filesystem.getDeployDirectory().toPath().resolve(path);
           trajectory = TrajectoryUtil.fromPathweaverJson(trajectoryPath);
         } catch (IOException ex) {
-          DriverStation.reportError("Unable to open trajectory: " + path, ex.getStackTrace());
+          DriverStationErrors.reportError("Unable to open trajectory: " + path, ex.getStackTrace());
         }
         
       return trajectory;  

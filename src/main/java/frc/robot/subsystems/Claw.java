@@ -4,15 +4,15 @@ package frc.robot.subsystems;
 // import com.revrobotics.ColorMatchResult;
 // import com.revrobotics.ColorSensorV3;
 
-import edu.wpi.first.wpilibj.DigitalInput;
-import edu.wpi.first.wpilibj.DoubleSolenoid;
-import edu.wpi.first.wpilibj.PneumaticsModuleType;
-import edu.wpi.first.wpilibj.DoubleSolenoid.Value;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-import edu.wpi.first.wpilibj.util.Color;
-import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import org.wpilib.hardware.discrete.DigitalInput;
+import org.wpilib.hardware.pneumatic.DoubleSolenoid;
+import org.wpilib.hardware.pneumatic.PneumaticsModuleType;
+import org.wpilib.hardware.pneumatic.DoubleSolenoid.Value;
+import org.wpilib.smartdashboard.SmartDashboard;
+import org.wpilib.util.Color;
+import org.wpilib.command2.SubsystemBase;
 import frc.robot.Constants;
-import edu.wpi.first.wpilibj.I2C;
+import org.wpilib.hardware.bus.I2C;
 
 
 public class Claw extends SubsystemBase {
@@ -28,7 +28,7 @@ public class Claw extends SubsystemBase {
   private static final Color CONE_COLOR = new Color(0.361, 0.524, 0.113);
   private static final Color CUBE_COLOR = new Color(0.245, 0.411, 0.343);
   
-  private static final PneumaticsModuleType PNEUMATICS_MODULE_TYPE = PneumaticsModuleType.REVPH;
+  private static final PneumaticsModuleType PNEUMATICS_MODULE_TYPE = PneumaticsModuleType.REV_PH;
 
   public Claw() {
     clawPiston = new DoubleSolenoid(PNEUMATICS_MODULE_TYPE, Constants.Claw.SolenoidForward, Constants.Claw.SolenoidReverse);

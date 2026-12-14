@@ -1,9 +1,9 @@
 package frc.robot.subsystems;
 
-import edu.wpi.first.wpilibj.AddressableLED;
-import edu.wpi.first.wpilibj.AddressableLEDBuffer;
-import edu.wpi.first.wpilibj.Timer;
-import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import org.wpilib.hardware.led.AddressableLED;
+import org.wpilib.hardware.led.AddressableLEDBuffer;
+import org.wpilib.system.Timer;
+import org.wpilib.command2.SubsystemBase;
 import frc.lib.util.LEDColor;
 
 public class LED extends SubsystemBase {
@@ -37,7 +37,7 @@ public class LED extends SubsystemBase {
   }
 
   public void pulse(LEDColor color, double interval) {
-    double timestamp = Timer.getFPGATimestamp();
+    double timestamp = Timer.getTimestamp();
 
     if (timestamp - lastChange > interval) {
       lastChange = timestamp;

@@ -3,12 +3,14 @@ package frc.robot.subsystems;
 import com.ctre.phoenix.motorcontrol.can.WPI_TalonFX;
 import com.ctre.phoenix.sensors.CANCoder;
 
-import edu.wpi.first.wpilibj.DigitalInput;
-import edu.wpi.first.wpilibj.DoubleSolenoid;
-import edu.wpi.first.wpilibj.PneumaticsModuleType;
-import edu.wpi.first.wpilibj.DoubleSolenoid.Value;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import org.wpilib.hardware.discrete.DigitalInput;
+import org.wpilib.hardware.pneumatic.DoubleSolenoid;
+import org.wpilib.hardware.pneumatic.PneumaticsModuleType;
+import org.wpilib.hardware.pneumatic.DoubleSolenoid.Value;
+import org.wpilib.smartdashboard.SmartDashboard;
+import org.wpilib.command2.SubsystemBase;
+import org.wpilib.command3.Command;
+
 import frc.robot.Constants;
 import frc.robot.Robot;
 
@@ -24,7 +26,7 @@ public class Elevator extends SubsystemBase {
   private DigitalInput limitSwitchLow;
   private DigitalInput limitSwitchHigh;
 
-  private static final PneumaticsModuleType PNEUMATIC_TYPE = PneumaticsModuleType.REVPH;
+  private static final PneumaticsModuleType PNEUMATIC_TYPE = PneumaticsModuleType.REV_PH;
 
   public Elevator() {
     this.motorOne = new WPI_TalonFX(Constants.Elevator.motor1ID);
