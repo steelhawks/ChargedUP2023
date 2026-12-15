@@ -3,6 +3,15 @@ package frc.robot;
 import java.io.IOException;
 import java.nio.file.Path;
 
+import frc.robot.mechanisms.Claw.Claw;
+import frc.robot.mechanisms.Elevator.Elevator;
+import frc.robot.mechanisms.LED.LED;
+import frc.robot.mechanisms.Swerve.Swerve;
+import frc.robot.mechanisms.Vision.Vision;
+import org.wpilib.command3.Trigger;
+import org.wpilib.command3.button.JoystickButton;
+import org.wpilib.driverstation.*;
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.vision.stream.CameraServer;
 import org.wpilib.math.controller.PIDController;
 import org.wpilib.math.controller.ProfiledPIDController;
@@ -11,13 +20,7 @@ import org.wpilib.math.trajectory.TrajectoryUtil;
 
 import org.wpilib.hardware.pneumatic.Compressor;
 import org.wpilib.hardware.discrete.DigitalInput;
-import org.wpilib.driverstation.MatchState;
-import org.wpilib.driverstation.RobotState;
-import org.wpilib.driverstation.Alliance;
-import org.wpilib.driverstation.MatchType;
-import org.wpilib.driverstation.DriverStationErrors;
 import org.wpilib.system.Filesystem;
-import org.wpilib.driverstation.Joystick;
 import org.wpilib.hardware.pneumatic.PneumaticsModuleType;
 import org.wpilib.livewindow.LiveWindow;
 import org.wpilib.smartdashboard.SendableChooser;
@@ -40,9 +43,6 @@ import frc.robot.commands.Claw.*;
 import frc.robot.commands.Drivetrain.*;
 import frc.robot.commands.Elevator.*;
 import frc.robot.commands.Led.*;
-import frc.robot.commands.Vision.VisionAlignLime;
-
-import frc.robot.subsystems.*;
 
 public class RobotContainer {
 
@@ -98,15 +98,15 @@ public class RobotContainer {
     public static final LED s_Led = new LED(Constants.Led.port, Constants.Led.length);
     public static final Claw s_Claw = new Claw();
     public static final Vision s_Vision = new Vision();
-    public static final Compressor compressor = new Compressor(PneumaticsModuleType.REV_PH);
+    public static final Compressor compressor = new Compressor(CANPort.CAN_D0, PneumaticsModuleType.REV_PH);
 
     // Claw Beam
     Trigger clawBeam = new Trigger(s_Claw.getBeam()::get);
 
     public RobotContainer() {
         // compressor.disable();
-        LiveWindow.disableAllTelemetry();
-        DriverStation.silenceJoystickConnectionWarning(true);
+//        LiveWindow.disableAllTelemetry();
+//        DriverStation.silenceJoystickConnectionWarning(true);
 
         CameraServer.startAutomaticCapture();
         configureButtonBindings();

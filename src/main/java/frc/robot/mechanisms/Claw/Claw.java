@@ -1,9 +1,10 @@
-package frc.robot.subsystems;
+package frc.robot.mechanisms.Claw;
 
 // import com.revrobotics.ColorMatch;
 // import com.revrobotics.ColorMatchResult;
 // import com.revrobotics.ColorSensorV3;
 
+import org.wpilib.command3.Mechanism;
 import org.wpilib.hardware.discrete.DigitalInput;
 import org.wpilib.hardware.pneumatic.DoubleSolenoid;
 import org.wpilib.hardware.pneumatic.PneumaticsModuleType;
@@ -12,10 +13,9 @@ import org.wpilib.smartdashboard.SmartDashboard;
 import org.wpilib.util.Color;
 import org.wpilib.command2.SubsystemBase;
 import frc.robot.Constants;
-import org.wpilib.hardware.bus.I2C;
 
 
-public class Claw extends SubsystemBase {
+public class Claw implements Mechanism {
 
   private DoubleSolenoid clawPiston; 
   private boolean isClosed;
@@ -76,7 +76,6 @@ public class Claw extends SubsystemBase {
     return beamBreaker;
   }
 
-  @Override
   public void periodic() {
     SmartDashboard.putBoolean("Claw Beam", beamBreaker.get());
     SmartDashboard.putBoolean("Claw Closed", isClosed);

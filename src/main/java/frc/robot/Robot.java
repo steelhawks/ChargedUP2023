@@ -1,21 +1,19 @@
 package frc.robot;
 
+import org.littletonrobotics.junction.LoggedRobot;
+import org.wpilib.command3.Command;
+import org.wpilib.command3.Scheduler;
+import org.wpilib.driverstation.*;
 import org.wpilib.math.trajectory.TrajectoryConfig;
-import org.wpilib.driverstation.MatchState;
-import org.wpilib.driverstation.RobotState;
-import org.wpilib.driverstation.Alliance;
-import org.wpilib.driverstation.MatchType;
-import org.wpilib.driverstation.DriverStationErrors;
 import org.wpilib.framework.TimedRobot;
-import org.wpilib.driverstation.Alliance;
 import org.wpilib.smartdashboard.SendableChooser;
 import org.wpilib.smartdashboard.SmartDashboard;
-import org.wpilib.command2.Command;
-import org.wpilib.command2.CommandScheduler;
 import frc.lib.util.LEDColor;
 import frc.lib.util.Limelight;
+import org.wpilib.system.DataLogManager;
+import org.wpilib.telemetry.Telemetry;
 
-public class Robot extends TimedRobot {
+public class Robot extends LoggedRobot {
   public static CTREConfigs ctreConfigs;
 
   private Command m_autonomousCommand;
@@ -26,8 +24,8 @@ public class Robot extends TimedRobot {
 
   public static TrajectoryConfig config;
 
-  @Override
-  public void robotInit() {
+  public Robot() {
+    Telemetry.log("CommandScheduler", Scheduler.getDefault());
     ctreConfigs = new CTREConfigs();
  
     moduleChooser = new SendableChooser<>();
@@ -58,7 +56,8 @@ public class Robot extends TimedRobot {
 
   @Override
   public void robotPeriodic() {
-    CommandScheduler.getInstance().run();
+    Scheduler.getDefault().run();
+    DriverStation.startDataLog(DataLogManager.getLog(), true);
     Limelight.updateValues();
     SmartDashboard.putNumber("Pressure", RobotContainer.compressor.getPressure());
     SmartDashboard.putString("Chosen auton", m_robotContainer.getAutonName());

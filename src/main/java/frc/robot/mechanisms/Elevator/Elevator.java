@@ -1,4 +1,4 @@
-package frc.robot.subsystems;
+package frc.robot.mechanisms.Elevator;
 
 import com.ctre.phoenix.motorcontrol.can.WPI_TalonFX;
 import com.ctre.phoenix.sensors.CANCoder;
@@ -9,8 +9,6 @@ import org.wpilib.hardware.pneumatic.PneumaticsModuleType;
 import org.wpilib.hardware.pneumatic.DoubleSolenoid.Value;
 import org.wpilib.smartdashboard.SmartDashboard;
 import org.wpilib.command2.SubsystemBase;
-import org.wpilib.command3.Command;
-
 import frc.robot.Constants;
 import frc.robot.Robot;
 

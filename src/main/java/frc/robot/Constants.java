@@ -1,7 +1,6 @@
 package frc.robot;
 
-import com.ctre.phoenix.motorcontrol.NeutralMode;
-
+import com.ctre.phoenix6.signals.NeutralModeValue;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Translation2d;
 import org.wpilib.math.kinematics.SwerveDriveKinematics;
@@ -19,7 +18,7 @@ public final class Constants {
 
         public static final COTSFalconSwerveConstants chosenModule = 
             COTSFalconSwerveConstants.SDSMK4i(COTSFalconSwerveConstants.driveGearRatios.SDSMK4i_L2);
-
+        
         /* Drivetrain Constants */
         public static final double trackWidth = Units.inchesToMeters(26.75);
         public static final double wheelBase = Units.inchesToMeters(26.75);
@@ -82,8 +81,8 @@ public final class Constants {
         public static final double maxAngularVelocity = 10.0; // radians per second
 
         /* Neutral Modes */
-        public static final NeutralMode angleNeutralMode = NeutralMode.Coast;
-        public static final NeutralMode driveNeutralMode = NeutralMode.Brake;
+        public static final NeutralModeValue angleNeutralMode = NeutralModeValue.Coast;
+        public static final NeutralModeValue driveNeutralMode = NeutralModeValue.Brake;
 
         /* Module Specific Constants */
         /* Front Left Module - Module 0 */
@@ -135,7 +134,7 @@ public final class Constants {
         public static final int SolenoidForward = 3;
         public static final int SolenoidReverse = 2;
 
-        public static final NeutralMode motorNeutralMode = NeutralMode.Brake;
+        public static final NeutralModeValue motorNeutralMode = NeutralModeValue.Brake;
 
         /* Encoder Levels */
         public static final double homeEncoderPos = 0;
